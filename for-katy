@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>إلى كاتي</title>
+    <style>
+        body { background-color: #ffeef2; font-family: 'Arial', sans-serif; display: flex; flex-direction: column; align-items: center; justify-content: center; height: 100vh; margin: 0; overflow: hidden; }
+        .container { text-align: center; }
+        img { width: 200px; height: auto; border-radius: 20px; margin-bottom: 20px; }
+        h1 { color: #d63384; font-size: 24px; }
+        .buttons { margin-top: 20px; }
+        button { padding: 10px 25px; font-size: 18px; border: none; border-radius: 10px; cursor: pointer; margin: 5px; transition: 0.3s; }
+        #yesBtn { background-color: #ff4d6d; color: white; }
+        #noBtn { background-color: #adb5bd; color: white; position: relative; }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <img id="kittyImg" src="https://media.giphy.com/media/v1.Y2lkPTc5MGI3NjExOHIwdGZ4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4JnB0PW0mZz1n/c76IJLufpNUMo/giphy.gif" alt="Hello Kitty">
+    <h1 id="questionText">هلو كاتي.. عندي سؤال الج؟ 🎀</h1>
+    
+    <div class="buttons">
+        <button id="yesBtn">شنو؟</button>
+        <button id="noBtn">لا تسأل</button>
+    </div>
+</div>
+
+<script>
+    const questions = [
+        { text: "تحبيني؟ 🥺", img: "https://media.giphy.com/media/v1.Y2lkPTc5MGI3NjExZGI1YXJtcXp6eXN0eXN0eXN0eXN0eXN0eXN0eXN0eXN0ZSZlcD12MV9pbnRlcm5hbF9naWZfYnlfaWQmY3Q9Zw/L95W4MsvRKXp6/giphy.gif" },
+        { text: "متأكدة ما تحبيني؟ 😭", img: "https://media.giphy.com/media/v1.Y2lkPTc5MGI3NjExOHB6eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4JnB0PW0mZz1n/9Y5BbDSkSTiY8/giphy.gif" },
+        { text: "زين فكري مرة ثانية.. تحبيني؟ ❤️", img: "https://media.giphy.com/media/v1.Y2lkPTc5MGI3NjExOHR6eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4JnB0PW0mZz1n/3o7TKoWXlo3M1nCgx2/giphy.gif" },
+        { text: "يعني ماكو أمل؟ 💔", img: "https://media.giphy.com/media/v1.Y2lkPTc5MGI3NjExOHB6eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4JnB0PW0mZz1n/OPU6wG8HNRtD2/giphy.gif" }
+    ];
+
+    let currentStep = 0;
+    const yesBtn = document.getElementById('yesBtn');
+    const noBtn = document.getElementById('noBtn');
+    const questionText = document.getElementById('questionText');
+    const kittyImg = document.getElementById('kittyImg');
+
+    yesBtn.onclick = () => {
+        if (currentStep < questions.length) {
+            questionText.innerText = questions[currentStep].text;
+            kittyImg.src = questions[currentStep].img;
+            yesBtn.innerText = "اي أحبك";
+            noBtn.innerText = "لا";
+            currentStep++;
+        } else {
+            // النهاية السعيدة
+            questionText.innerText = "كنت أعرف! وأني هم أموت عليج كاتي 💖✨";
+            kittyImg.src = "https://media.giphy.com/media/v1.Y2lkPTc5MGI3NjExOHR6eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4JnB0PW0mZz1n/KztT2c4u8mYYUiCiC3/giphy.gif";
+            yesBtn.style.display = "none";
+            noBtn.style.display = "none";
+        }
+    };
+
+    // حركة زر "لا" يهرب منها
+    noBtn.onmouseover = () => {
+        const x = Math.random() * (window.innerWidth - noBtn.offsetWidth);
+        const y = Math.random() * (window.innerHeight - noBtn.offsetHeight);
+        noBtn.style.position = 'absolute';
+        noBtn.style.left = x + 'px';
+        noBtn.style.top = y + 'px';
+    };
+</script>
+
+</body>
+</html>
